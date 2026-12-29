@@ -15,6 +15,10 @@ import (
 
 var expectedKeys = []string{"alibaba", "doubao", "google", "hailuo", "jimeng", "kling", "sora", "sunoapi", "vertex-ai", "vidu", "xai"}
 
+// Built-in task plugins that serve only their native routes and claim no host
+// protocol.
+var nativeOnlyKeys = []string{"gemini-decisions"}
+
 // The built-in request processing plugins and the stage hooks each exports.
 var requestPluginHooks = map[string][]string{
 	"auto-reasoning":     {"request"},
@@ -163,7 +167,7 @@ func TestBuiltInTaskPluginResponsesAndUsageContracts(t *testing.T) {
 	}
 	// Every other directory holds a request processing plugin, which has no
 	// task part.
-	allKeys := slices.Concat(expectedKeys, slices.Collect(maps.Keys(requestPluginHooks)))
+	allKeys := slices.Concat(expectedKeys, nativeOnlyKeys, slices.Collect(maps.Keys(requestPluginHooks)))
 	slices.Sort(allKeys)
 	assert.Equal(t, allKeys, actualKeys)
 
