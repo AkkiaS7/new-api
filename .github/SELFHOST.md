@@ -1,6 +1,8 @@
 # selfhost 镜像发布
 
-仓库维护者在启用 Actions 前须逐项停用 main 继承的发布与同步工作流。每次快进 main 前复核新增工作流。若无法枚举或确认停用状态，保持 Actions 关闭。
+仓库维护者须逐项停用 main 已注册的上游发布与同步工作流。新 fork 若尚未注册这些工作流，可在确认没有定时或分支推送触发器后，暂停打标签、手动触发和面向 main 的 PR 变更，仅触发 selfhost 的只读 PR 检查。核对运行记录，若出现上游发布或同步任务，立即关闭仓库 Actions 并排查。
+
+首次及后续每次快进 main 前复核工作流与触发条件，快进后复查注册列表。对已注册的 docker-build、docker-image-branch、electron-build、plugin-sync、release 和 sync-release-to-gitcode 工作流逐项禁用并确认 `disabled_manually`。未注册的工作流不视为已禁用。仅对已清理上游发布与同步工作流的 selfhost 提交打发布标签。
 
 1. 对 main、selfhost 禁止强推与删除。selfhost 要求通过 PR 合入、至少一名独立评审批准，并要求以下 GitHub Actions 检查通过。
    - Backend vet, build, and test
