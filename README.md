@@ -359,3 +359,5 @@ If this project is helpful to you, welcome to give us a ⭐️ Star！
 <sub>Built with ❤️ by QuantumNous</sub>
 
 </div>
+
+自维护分支的镜像构建与发布见 [selfhost 镜像发布](.github/SELFHOST.md)。
