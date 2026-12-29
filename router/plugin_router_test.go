@@ -578,6 +578,8 @@ func TestBuiltInPluginRoutesAreServedBesideHostRoutes(t *testing.T) {
 		{http.MethodGet, "/xai/v1/videos/task_sample", "xai"},
 		{http.MethodGet, "/v1beta/models/veo-3.1-generate-preview/operations/task_sample", "google"},
 		{http.MethodPost, "/google/v1beta/models/veo-3.1-generate-preview:predictLongRunning", "google"},
+		{http.MethodPost, "/v1beta/decisions", "gemini-decisions"},
+		{http.MethodPost, "/gemini-decisions/v1beta/decisions", "gemini-decisions"},
 		{http.MethodPost, "/ent/v2/reference2video", "vidu"},
 		{http.MethodGet, "/ent/v2/tasks/task_sample/creations", "vidu"},
 		{http.MethodPost, "/vidu/ent/v2/text2video", "vidu"},
